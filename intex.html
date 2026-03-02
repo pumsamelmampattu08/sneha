@@ -1,0 +1,201 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday G.SNEHA 🌸</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive;
+    background: linear-gradient(135deg, #ff6ec4, #7873f5);
+    text-align: center;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* Floating Sakura & Hearts */
+.floating {
+    position: fixed;
+    top: -10px;
+    font-size: 22px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh); }
+}
+
+/* Sparkle trail */
+.sparkle {
+    position: fixed;
+    pointer-events: none;
+    font-size: 18px;
+    animation: sparkleFade 1s linear forwards;
+}
+
+@keyframes sparkleFade {
+    to {
+        opacity: 0;
+        transform: scale(1.5);
+    }
+}
+
+/* Intro */
+#intro {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.name {
+    font-size: 70px;
+    font-weight: bold;
+    letter-spacing: 5px;
+    text-shadow: 0 0 20px #ff4f81, 0 0 40px #ff4f81;
+}
+
+.subtitle {
+    font-size: 28px;
+    margin-top: 20px;
+}
+
+button {
+    padding: 15px 35px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    background: white;
+    color: #ff4f81;
+    cursor: pointer;
+    margin-top: 30px;
+    font-weight: bold;
+}
+
+/* Main */
+#main {
+    display: none;
+    padding: 30px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 0 15px white;
+    transition: transform 0.4s;
+}
+
+.gallery img:hover {
+    transform: scale(1.08);
+}
+
+.quote {
+    margin-top: 25px;
+    font-size: 22px;
+    min-height: 60px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating Sakura & Hearts -->
+<script>
+for (let i = 0; i < 25; i++) {
+    let float = document.createElement("div");
+    float.className = "floating";
+    float.innerHTML = Math.random() > 0.5 ? "🌸" : "💗";
+    float.style.left = Math.random() * 100 + "vw";
+    float.style.animationDuration = (5 + Math.random() * 5) + "s";
+    document.body.appendChild(float);
+}
+</script>
+
+<div id="intro">
+    <div class="name">G.SNEHA</div>
+    <div class="subtitle">Happy 25th Birthday 🎂💖</div>
+    <button onclick="start()">Start Surprise ✨</button>
+</div>
+
+<div id="main">
+    <div class="quote" id="typing"></div>
+
+    <div class="gallery">
+        <img src="photo1.jpg">
+        <img src="photo2.jpg">
+        <img src="photo3.jpg">
+        <img src="photo4.jpg">
+        <img src="photo5.jpg">
+        <img src="photo6.jpg">
+        <img src="photo7.jpg">
+        <img src="photo8.jpg">
+    </div>
+
+    <br><br>
+
+    <audio id="music" controls>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+</div>
+
+<script>
+// Typing effect
+const message = "🌸 25 years of magic, beauty and strength. 💖 You deserve endless happiness. ✨ Stay shining always, my bestie!";
+let i = 0;
+
+function typeWriter() {
+    if (i < message.length) {
+        document.getElementById("typing").innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeWriter, 50);
+    }
+}
+
+function start() {
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("main").style.display = "block";
+
+    var music = document.getElementById("music");
+    music.volume = 0.7;
+    music.play();
+
+    confetti({
+        particleCount: 250,
+        spread: 100,
+        origin: { y: 0.6 }
+    });
+
+    typeWriter();
+}
+
+// Sparkle Cursor
+document.addEventListener("mousemove", function(e) {
+    let sparkle = document.createElement("div");
+    sparkle.className = "sparkle";
+    sparkle.innerHTML = "✨";
+    sparkle.style.left = e.pageX + "px";
+    sparkle.style.top = e.pageY + "px";
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => {
+        sparkle.remove();
+    }, 1000);
+});
+</script>
+
+</body>
+</html>
